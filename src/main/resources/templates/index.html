@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Keycloak Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; color: #333; }
+        .card { background: white; padding: 3rem; border-radius: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 90%; }
+        h1 { margin-top: 0; color: #1a202c; font-weight: 600; font-size: 1.875rem; }
+        p { color: #4a5568; margin-bottom: 2rem; font-size: 1.125rem; }
+        strong { color: #667eea; }
+        .btn-group { display: flex; flex-direction: column; gap: 1rem; }
+        .btn { padding: 0.8rem 1.5rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; transition: all 0.2s; border: 2px solid transparent; cursor: pointer; display: block; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5a67d8; transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .btn-secondary { background: #edf2f7; color: #4a5568; }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn-outline { border-color: #667eea; color: #667eea; }
+        .btn-outline:hover { background: #ebf4ff; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div th:if="${isAuthenticated}">
+            <h1>Welcome Back!</h1>
+            <p>You are logged in as <strong th:text="${username}">User</strong></p>
+            <div class="btn-group">
+                <a th:href="@{/user}" class="btn btn-primary">View Profile Data</a>
+                <a th:href="@{/logout}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+        <div th:unless="${isAuthenticated}">
+            <h1>Demo Keycloak App</h1>
+            <p>Please sign in to access your dashboard.</p>
+            <div class="btn-group">
+                <a th:href="@{/oauth2/authorization/keycloak}" class="btn btn-primary">Login</a>
+                <a href="http://localhost:8081/realms/demo-realm/protocol/openid-connect/registrations?client_id=demo-app&response_type=code&scope=openid&redirect_uri=http://localhost:8080/" class="btn btn-outline">Register</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
